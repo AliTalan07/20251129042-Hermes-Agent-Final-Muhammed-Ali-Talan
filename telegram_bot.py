@@ -78,26 +78,20 @@ def handle_command(chat_id, text):
     if cmd in ("/start", "/yardim"):
         send_text(
             chat_id,
-            "Hermes Fiyat Takip v2.0 Komutlari:
-"
-            "/durum - Tum urunleri ve fiyatlari gosterir
-"
-            "/tara - Simdi fiyat taramasi yapar
-"
-            "/hedef <id> <fiyat> - Hedef alarm fiyatini gunceller
-"
+            "Hermes Fiyat Takip v2.0 Komutlari:\n"
+            "/durum - Tum urunleri ve fiyatlari gosterir\n"
+            "/tara - Simdi fiyat taramasi yapar\n"
+            "/hedef <id> <fiyat> - Hedef alarm fiyatini gunceller\n"
             "/grafik [id] - Fiyat degisim grafigi gonderir",
         )
     elif cmd == "/durum":
         lines = ["Guncel Urun Durumlari:"]
         for p in get_all_products():
             lines.append(
-                f"#{p['id']} {p['ad']}
-"
+                f"#{p['id']} {p['ad']}\n"
                 f"   Fiyat: {p['son_fiyat']:.0f} TL | Hedef: {p['hedef_fiyat']:.0f} TL | Min: {p['en_dusuk_fiyat']:.0f} TL"
             )
-        send_text(chat_id, "
-".join(lines))
+        send_text(chat_id, "\n".join(lines))
     elif cmd == "/tara":
         res = run_scan(kaynak="telegram_komut")
         alerts = sum(1 for r in res if r["should_alert"])
@@ -108,8 +102,7 @@ def handle_command(chat_id, text):
             update_target_price(uid, yeni_hedef)
             send_text(chat_id, f"#{uid} nolu urunun hedef fiyati {yeni_hedef:.0f} TL olarak guncellendi.")
         except Exception as e:
-            send_text(chat_id, f"Hata: {e}
-Kullanim: /hedef 1 1900")
+            send_text(chat_id, f"Hata: {e}\nKullanim: /hedef 1 1900")
     elif cmd == "/grafik":
         uid = int(parts[1]) if len(parts) > 1 and parts[1].isdigit() else 1
         send_chart_if_available(chat_id, uid)

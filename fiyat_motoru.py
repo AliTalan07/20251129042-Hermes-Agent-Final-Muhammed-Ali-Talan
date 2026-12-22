@@ -87,20 +87,13 @@ def run_scan(kaynak="hermes_fallback"):
         res = record_price(item["kod"], item["ad"], item["fiyat"], item["stok"], kaynak=kaynak)
         if res["should_alert"]:
             msg = (
-                f"Fiyat Dustu!
-"
-                f"Urun: {res['ad']}
-"
-                f"Eski: {res['eski_fiyat']:.0f} TL
-"
-                f"Yeni: {res['yeni_fiyat']:.0f} TL
-"
-                f"Indirim: %{res['indirim_yuzde']}
-"
-                f"Neden: {res['reason']}
-"
-                f"Stok: {res['stok']}
-"
+                f"Fiyat Dustu!\n"
+                f"Urun: {res['ad']}\n"
+                f"Eski: {res['eski_fiyat']:.0f} TL\n"
+                f"Yeni: {res['yeni_fiyat']:.0f} TL\n"
+                f"Indirim: %{res['indirim_yuzde']}\n"
+                f"Neden: {res['reason']}\n"
+                f"Stok: {res['stok']}\n"
                 f"Motor: {kaynak}"
             )
             ok, status = send_telegram_message(msg)
