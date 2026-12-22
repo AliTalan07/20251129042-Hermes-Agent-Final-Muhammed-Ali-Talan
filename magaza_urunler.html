@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demo E-Ticaret Magazasi</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f6f9; margin: 0; padding: 32px; color: #1f2937; }
+    h1 { text-align: center; margin-bottom: 24px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; max-width: 1000px; margin: auto; }
+    .urun-karti { background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+    .urun-adi { font-size: 18px; font-weight: bold; margin: 0 0 12px 0; }
+    .fiyat { font-size: 24px; font-weight: bold; color: #2563eb; margin: 8px 0; }
+    .stok { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 13px; background: #dcfce7; color: #166534; }
+  </style>
+</head>
+<body>
+  <h1>Demo Teknoloji Magazasi</h1>
+  <div class="grid">
+    <div class="urun-karti" data-kod="klavye-pro">
+      <p class="urun-adi">Kablosuz Mekanik Klavye Pro</p>
+      <p class="fiyat"><span class="fiyat-deger">2499</span> TL</p>
+      <span class="stok">Stokta Var</span>
+    </div>
+    <div class="urun-karti" data-kod="kulaklik-x">
+      <p class="urun-adi">Wireless Gaming Kulaklik 7.1</p>
+      <p class="fiyat"><span class="fiyat-deger">1899</span> TL</p>
+      <span class="stok">Stokta Var</span>
+    </div>
+    <div class="urun-karti" data-kod="monitor-27">
+      <p class="urun-adi">27 Inc 165Hz IPS Monitor</p>
+      <p class="fiyat"><span class="fiyat-deger">6499</span> TL</p>
+      <span class="stok">Stokta Var</span>
+    </div>
+  </div>
+</body>
+</html>
